@@ -29,7 +29,6 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Corazones de fondo */
         .heart {
             position: absolute;
             color: #ff69b4;
@@ -45,69 +44,82 @@
         }
 
         #initial {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-            z-index: 100;
-            position: relative;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; height: 100vh; text-align: center;
+            z-index: 100; position: relative;
         }
 
         h1 {
-            font-size: 3em;
-            color: #fff;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            margin-bottom: 2rem;
-            animation: pulse 2s infinite;
+            font-size: 2.5em; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 2rem; animation: pulse 2s infinite;
+            padding: 0 10px;
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); }
+            0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
         }
 
-        .btn-start {
-            padding: 1.2rem 2.5rem;
-            font-size: 1.3em;
+        .btn-start, .btn-unlock {
+            padding: 1.2rem 2.5rem; font-size: 1.1em;
             background: linear-gradient(45deg, #ff6b9d, #c44569);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(255,107,157,0.4);
-            transition: 0.3s;
-            text-transform: uppercase;
+            color: white; border: none; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+            transition: 0.3s; text-transform: uppercase;
+        }
+
+        #message-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+            display: none; flex-direction: column; justify-content: center;
+            align-items: center; padding: 20px; z-index: 10;
+        }
+
+        .floating-text {
+            color: #d81b60; font-size: 1.4rem; font-weight: 500;
+            text-align: center; max-width: 600px; line-height: 1.5;
+            background: rgba(255, 255, 255, 0.5); padding: 25px;
+            border-radius: 25px; backdrop-filter: blur(8px);
+            margin-bottom: 30px; animation: textFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes textFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        #unlock-trigger {
+            opacity: 0; transition: opacity 1s ease;
+            pointer-events: none; /* Desactivado hasta que sea visible */
+        }
+
+        #password-area {
+            display: none; flex-direction: column; align-items: center;
+            background: rgba(255, 255, 255, 0.9); padding: 30px; 
+            border-radius: 25px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+            width: 90%; max-width: 350px; text-align: center;
+        }
+
+        #pass-input {
+            margin: 15px 0; text-align: center; font-size: 1.1rem;
+            border-bottom: 2px solid #ff6b9d !important;
         }
 
         #animation {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 5;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+            display: none; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 5; opacity: 0; transition: opacity 2s ease;
         }
 
         #teAmoContainer {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100vh;
-            pointer-events: none;
-            z-index: 2;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100vh;
+            pointer-events: none; z-index: 2;
         }
 
         .teAmo {
-            position: absolute;
-            color: #ff1493;
-            font-weight: bold;
+            position: absolute; color: #ff1493; font-weight: bold;
             text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
             animation: teAmoFloat 8s infinite linear;
+            white-space: nowrap;
         }
 
         @keyframes teAmoFloat {
@@ -116,51 +128,17 @@
             100% { transform: translateY(-100px); opacity: 0; }
         }
 
-        /* CONFIGURACIÓN DEL CÍRCULO INFINITO */
-        .slider-container {
-            width: 100%;
-            perspective: 1000px;
-            z-index: 50;
-        }
-
-        .carousel {
-            height: 500px !important;
-        }
-
+        .carousel { height: 500px !important; }
         .carousel-item {
-            width: 300px !important;
-            height: 400px !important;
-            border-radius: 20px;
-            overflow: hidden;
-            border: 5px solid white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 280px !important; height: 380px !important;
+            border-radius: 20px; overflow: hidden; border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
         }
-
-        .carousel-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
+        .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
         .carousel-item h2 {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            background: rgba(0,0,0,0.6);
-            color: white;
-            font-size: 1.2rem;
-            padding: 15px;
-            margin: 0;
-            text-align: center;
-        }
-
-        .backBtn {
-            position: absolute;
-            top: 20px; left: 20px;
-            z-index: 100;
-            background: white;
-            color: #ff6b9d;
-            border-radius: 20px;
+            position: absolute; bottom: 0; width: 100%;
+            background: rgba(0,0,0,0.6); color: white;
+            font-size: 1rem; padding: 12px; margin: 0; text-align: center;
         }
     </style>
 </head>
@@ -168,31 +146,33 @@
 
     <div id="initial">
         <h1>FELIZ CUMPLEAÑOS PRINCESA ❤️</h1>
-        <button class="btn-start" onclick="startAnimation()">Apreta aquí</button>
+        <button class="btn-start" onclick="startSequence()">Apreta aquí</button>
+    </div>
+
+    <div id="message-screen">
+        <div class="floating-text" id="main-text">
+            "Feliz cumpleaños princesa, programé mucho para esto y me hace bastante gracia pero me quedó lindo espero realmente que este día la pases super bonito y te guste todo lo que te tengo preparado, tal vez no es algo increíble y tal vez no gasté lo mismo que tú pero es pensado con mucho amor, te amo"
+        </div>
+        
+        <button id="unlock-trigger" class="btn-unlock" onclick="showPasswordInput()">Ver sorpresa</button>
+
+        <div id="password-area">
+            <h6 style="color: #c44569; font-weight: 500; margin-bottom: 20px;">Esta parte es privada... ❤️</h6>
+            <div class="input-field" style="width: 100%;">
+                <input type="text" id="pass-input" placeholder="Introduce la contraseña">
+            </div>
+            <button class="btn pink waves-effect waves-light" onclick="checkPassword()">Desbloquear</button>
+            <p id="error-msg" style="color: #d32f2f; font-size: 0.9rem; margin-top: 20px; display: none; font-weight: 500;"></p>
+        </div>
     </div>
 
     <div id="animation">
-        <button class="btn btn-flat backBtn" onclick="goBack()">← Volver</button>
         <div id="teAmoContainer"></div>
-        
-        <div class="slider-container">
-            <div class="carousel">
-                <a class="carousel-item" href="#one!">
-                    <img src="anabel.jpeg">
-                    <h2>Te amo Anabel 💕</h2>
-                </a>
-                <a class="carousel-item" href="#two!">
-                    <img src="anabel2.jpeg">
-                    <h2>Eres mi vida 💕</h2>
-                </a>
-                <a class="carousel-item" href="#three!">
-                    <img src="anabel.jpeg"> <h2>Siempre juntos 💕</h2>
-                </a>
-                <a class="carousel-item" href="#four!">
-                    <img src="anabel2.jpeg">
-                    <h2>Mi persona favorita 💕</h2>
-                </a>
-            </div>
+        <div class="carousel">
+            <a class="carousel-item" href="#1"><img src="anabel.jpeg"><h2>Te amo Anabel 💕</h2></a>
+            <a class="carousel-item" href="#2"><img src="anabel2.jpeg"><h2>Eres mi vida 💕</h2></a>
+            <a class="carousel-item" href="#3"><img src="anabel.jpeg"><h2>Siempre juntos 💕</h2></a>
+            <a class="carousel-item" href="#4"><img src="anabel2.jpeg"><h2>Mi persona favorita 💕</h2></a>
         </div>
     </div>
 
@@ -205,8 +185,7 @@
 
         function createHearts() {
             const heart = document.createElement('div');
-            heart.innerHTML = '💖';
-            heart.className = 'heart';
+            heart.innerHTML = '💖'; heart.className = 'heart';
             heart.style.left = Math.random() * 100 + '%';
             heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
             document.body.appendChild(heart);
@@ -218,43 +197,59 @@
             const teAmo = document.createElement('div');
             teAmo.innerHTML = 'Te amo Anabel Madig 💕';
             teAmo.className = 'teAmo';
-            teAmo.style.left = Math.random() * 80 + '%';
-            teAmo.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            teAmo.style.left = Math.random() * 70 + '%';
+            teAmo.style.fontSize = (Math.random() * 5 + 15) + 'px';
             container.appendChild(teAmo);
             setTimeout(() => teAmo.remove(), 8000);
         }
 
-        function startAnimation() {
+        function startSequence() {
             document.getElementById('initial').style.display = 'none';
-            document.getElementById('animation').style.display = 'flex';
-            
-            rainInterval = setInterval(createTeAmoMessages, 500);
+            document.getElementById('message-screen').style.display = 'flex';
 
-            $(document).ready(function(){
-                // Inicialización del carrusel en modo circular/3D
-                $('.carousel').carousel({
-                    duration: 200,
-                    dist: -100, // Hace que las imágenes de los lados se alejen
-                    shift: 0,
-                    padding: 50,
-                    numVisible: 5
-                });
-                
-                // Movimiento automático infinito
-                autoPlayInterval = setInterval(() => {
-                    $('.carousel').carousel('next');
-                }, 3000);
+            // Aparece el botón a los 15 segundos
+            setTimeout(() => {
+                const btn = document.getElementById('unlock-trigger');
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+            }, 15000);
+        }
+
+        function showPasswordInput() {
+            document.getElementById('unlock-trigger').style.display = 'none';
+            document.getElementById('main-text').style.display = 'none';
+            document.getElementById('password-area').style.display = 'flex';
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('pass-input').value.toLowerCase().trim();
+            // Contraseña establecida
+            const correct = "27 de mayo del 2024";
+            const errorElement = document.getElementById('error-msg');
+
+            if (input === correct) {
+                document.getElementById('password-area').style.display = 'none';
+                const animationScreen = document.getElementById('animation');
+                animationScreen.style.display = 'flex';
+                setTimeout(() => { animationScreen.style.opacity = '1'; }, 50);
+
+                // Iniciar efectos finales
+                rainInterval = setInterval(createTeAmoMessages, 500);
+                initCarousel();
+            } else {
+                errorElement.style.display = 'block';
+                errorElement.innerText = "Contraseña incorrecta coloca la contraseña correcta, pista es una fecha importante.";
+            }
+        }
+
+        function initCarousel() {
+            $('.carousel').carousel({
+                duration: 200, dist: -100, padding: 50, numVisible: 5
             });
+            autoPlayInterval = setInterval(() => { $('.carousel').carousel('next'); }, 3000);
         }
 
-        function goBack() {
-            clearInterval(rainInterval);
-            clearInterval(autoPlayInterval);
-            document.getElementById('animation').style.display = 'none';
-            document.getElementById('initial').style.display = 'flex';
-            document.getElementById('teAmoContainer').innerHTML = '';
-        }
-
+        // Corazones de fondo constantes
         setInterval(createHearts, 1000);
     </script>
 </body>
